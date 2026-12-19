@@ -20,8 +20,61 @@ signed open and click tracking, an embeddable sign-up widget and an events API. 
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Broadside hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Broadside demo: overview, broadcasts, block editor, workflows, subscribers, analytics and templates" width="88%"></a>
+  <br><sub>Screen recording (34 s). Click for the full-quality MP4. Walks through the overview, a broadcast in the block editor, workflows, subscriber search, tags, templates and analytics.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Broadside animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-overview.png"><img src="docs/assets/01-overview.png" alt="Overview"></a><br><b>Overview</b><br><sub>Subscribers, open rate, active workflows and recent broadcasts.</sub></td><td width="50%"><a href="docs/assets/02-broadcasts.png"><img src="docs/assets/02-broadcasts.png" alt="Broadcasts"></a><br><b>Broadcasts</b><br><sub>Drafts, scheduled and sent campaigns with open and click rates.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-editor.png"><img src="docs/assets/03-editor.png" alt="Block email editor"></a><br><b>Block email editor</b><br><sub>Blocks, variables, A/B subject lines and a live preview.</sub></td><td width="50%"><a href="docs/assets/04-workflows.png"><img src="docs/assets/04-workflows.png" alt="Workflows"></a><br><b>Workflows</b><br><sub>Subscribe, tag or event triggers with waits and conditions.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-subscribers.png"><img src="docs/assets/05-subscribers.png" alt="Subscribers"></a><br><b>Subscribers</b><br><sub>Search, filter by status, engagement and tag; import and export CSV.</sub></td><td width="50%"><a href="docs/assets/06-analytics.png"><img src="docs/assets/06-analytics.png" alt="Analytics"></a><br><b>Analytics</b><br><sub>Growth, opens, clicks and top broadcasts by open rate.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-templates.png"><img src="docs/assets/07-templates.png" alt="Templates"></a><br><b>Templates</b><br><sub>Starter templates for welcome, digest, launch and win-back.</sub></td><td></td></tr>
+</table>
+
+### How it works
+
+A subscriber joins through the sign-up widget or the API, double opt-in confirms them, and from then on broadcasts and workflows send through any SMTP server you configure. Opens and clicks flow back through signed tracking links.
+
+```mermaid
+flowchart LR
+  A[Sign-up widget / API / CSV import] --> B{Double opt-in?}
+  B -- yes --> C[Confirmation email]
+  C --> D[(Active subscriber<br/>Postgres)]
+  B -- no --> D
+  D --> E[Broadcast<br/>segment + A/B subject]
+  D --> F[Workflow<br/>trigger, wait, condition]
+  E --> G[Scheduler + send queue]
+  F --> G
+  G --> H[Your SMTP server]
+  H --> I[Inbox]
+  I -- signed open + click links --> J[Tracking endpoints]
+  J --> K[Analytics]
+  I -- one-click unsubscribe --> D
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No SMTP server is configured in the recording, so nothing was sent; the send, open and click numbers shown come from seeded rows.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Broadside](#why-broadside)
 - [What you get](#what-you-get)
 - [How it works](#how-it-works)
